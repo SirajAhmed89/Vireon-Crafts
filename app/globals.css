@@ -1,8 +1,44 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@plugin 'lightswind/plugin';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030014;
+  --foreground: #ededed;
+  
+  /* Royal Gold Theme */
+  --royal-gold: #F4D941;
+  --honey-bronze: #F0AE3B;
+  --harvest-orange: #EC8235;
+  
+  /* Extended Palette */
+  --color-royal-gold-50: #fefae7;
+  --color-royal-gold-100: #fcf5cf;
+  --color-royal-gold-200: #f9ec9f;
+  --color-royal-gold-300: #f7e26e;
+  --color-royal-gold-400: #f4d93e;
+  --color-royal-gold-500: #f1cf0e;
+  --color-royal-gold-600: #c1a60b;
+  --color-royal-gold-700: #917c08;
+  --color-royal-gold-800: #605306;
+  --color-royal-gold-900: #302903;
+  
+  --color-honey-bronze-50: #fdf5e7;
+  --color-honey-bronze-100: #fbebd0;
+  --color-honey-bronze-200: #f8d8a0;
+  --color-honey-bronze-300: #f4c471;
+  --color-honey-bronze-400: #f1b041;
+  --color-honey-bronze-500: #ed9d12;
+  --color-honey-bronze-600: #be7d0e;
+  --color-honey-bronze-700: #8e5e0b;
+  --color-honey-bronze-800: #5f3f07;
+  
+  --color-harvest-orange-50: #fdf0e8;
+  --color-harvest-orange-100: #fbe2d0;
+  --color-harvest-orange-200: #f6c5a2;
+  --color-harvest-orange-300: #f2a873;
+  --color-harvest-orange-400: #ee8b44;
+  --color-harvest-orange-500: #e96e16;
+  --color-harvest-orange-600: #bb5811;
 }
 
 @theme inline {
@@ -12,15 +48,236 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #F4D941, #EC8235);
+  border-radius: 4px;
+}
+
+/* Animations */
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes gradient-border {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rotate-3d {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  25% { transform: rotateX(10deg) rotateY(10deg); }
+  50% { transform: rotateX(0deg) rotateY(20deg); }
+  75% { transform: rotateX(-10deg) rotateY(10deg); }
+  100% { transform: rotateX(0deg) rotateY(0deg); }
+}
+
+@keyframes grid-flow {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(40px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-gradient {
+  animation: gradient 3s ease infinite;
+  background-size: 200% auto;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-gradient-border {
+  background-size: 200% 200%;
+  animation: gradient-border 3s ease infinite;
+}
+
+.animate-rotate-3d {
+  animation: rotate-3d 10s ease-in-out infinite;
+}
+
+.animate-grid-flow {
+  animation: grid-flow 3s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 3D Perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Cube Faces */
+.cube-face-0 { transform: translateZ(128px); }
+.cube-face-1 { transform: rotateY(180deg) translateZ(128px); }
+.cube-face-2 { transform: rotateY(90deg) translateZ(128px); }
+.cube-face-3 { transform: rotateY(-90deg) translateZ(128px); }
+.cube-face-4 { transform: rotateX(90deg) translateZ(128px); }
+.cube-face-5 { transform: rotateX(-90deg) translateZ(128px); }
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(to right, #F4D941, #EC8235);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Glow Effects */
+.glow-gold {
+  box-shadow: 0 0 40px rgba(244, 217, 65, 0.3);
+}
+
+.glow-orange {
+  box-shadow: 0 0 40px rgba(236, 130, 53, 0.3);
+}
+
+/* Selection */
+::selection {
+  background: rgba(244, 217, 65, 0.3);
+  color: white;
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: auto; /* Let Lenis handle smooth scrolling */
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 1023px) {
+  html, body {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Ensure native scrolling on mobile */
+  .lenis.lenis-smooth {
+    scroll-behavior: smooth !important;
+  }
+}
+
+/* Section Transitions */
+section {
+  will-change: transform, opacity;
+}
+
+/* Smooth section reveal */
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-reveal {
+  animation: sectionReveal 0.8s ease-out forwards;
+}
+
+/* Parallax layers */
+.parallax-slow {
+  will-change: transform;
+  transform: translateZ(-1px) scale(2);
+}
+
+.parallax-fast {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Focus Styles */
+*:focus-visible {
+  outline: 2px solid #F4D941;
+  outline-offset: 2px;
+}
+
+/* Radial Gradient */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
+}
+
+/* Line Clamp Utilities */
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
